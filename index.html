@@ -2,245 +2,300 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1014">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0608">
 <meta name="description" content="VESPER HOTEL & RESORT — A hotel for life after dark. Discover private rooms, exceptional facilities and experiences beyond the ordinary.">
+<meta property="og:title" content="VESPER HOTEL & RESORT — A Hotel for Life After Dark">
+<meta property="og:description" content="A private world, after dark.">
+<meta property="og:image" content="images/web/hotel-exterior.webp">
 <title>VESPER HOTEL & RESORT — A Hotel for Life After Dark</title>
-<style>
-@font-face{font-family:'Paganini';src:url('./fonts/paganini-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'SUIT';src:url('./fonts/SUIT-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
-:root{--wine:#6c1d31;--wine-deep:#35131e;--wine-dark:#1b1014;--ink:#21171a;--ivory:#eee8dc;--paper:#e7dfd2;--gold:#b99a63;--muted:#a99b91;--line:rgba(238,232,220,.18);--serif:'Paganini',Georgia,serif;--sans:'SUIT',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--wine-dark);color:var(--ivory);font-family:var(--sans);font-weight:500;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}.serif{font-family:var(--serif);font-weight:400}.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}.section{padding:130px 7.2vw}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:48px}.section-head h2{font:400 clamp(42px,6vw,82px)/.95 var(--serif);letter-spacing:-.035em;margin:13px 0 0}.section-head p{max-width:330px;color:#b8aaa0;font-size:13px;line-height:1.9;margin:0}.rule{height:1px;background:var(--line)}
-/* header */
-.header{height:82px;position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid transparent;transition:.35s;background:linear-gradient(180deg,rgba(15,8,11,.55),transparent)}.header.scrolled{height:70px;background:rgba(25,14,18,.92);backdrop-filter:blur(16px);border-color:var(--line)}.brand{display:flex;align-items:center;gap:13px;min-width:160px}.brand img{width:31px;height:31px;object-fit:contain}.brand-word{font:400 25px var(--serif);letter-spacing:.12em}.nav{display:flex;align-items:center;gap:clamp(18px,2.5vw,42px)}.nav a{font-size:9px;letter-spacing:.18em;color:#e6ded5;transition:color .25s}.nav a:hover{color:var(--gold)}.header-right{display:flex;align-items:center;gap:20px}.lang{display:flex;gap:8px;font-size:9px;letter-spacing:.12em}.lang button{background:none;border:0;padding:5px;color:#9f928b;cursor:pointer}.lang button.active{color:var(--ivory)}.book-link{font-size:9px;letter-spacing:.18em;border:1px solid rgba(185,154,99,.7);padding:12px 16px;color:var(--ivory);transition:.25s}.book-link:hover{background:var(--gold);color:#1b1014}.menu-toggle{display:none;background:none;border:0;font-size:22px}
-/* hero */
-.hero{height:min(900px,100svh);min-height:650px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#24151a}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,8,11,.74),rgba(16,8,11,.13) 70%),linear-gradient(0deg,rgba(16,8,11,.75),transparent 62%),url('images/hotel-exterior.png') center 48%/cover;transform:scale(1.025);animation:heroDrift 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}.hero-content{position:relative;z-index:2;padding:0 9vw 10vh;max-width:1050px}.hero-kicker{display:flex;align-items:center;gap:15px;font-size:9px;letter-spacing:.28em;color:#d4bd95;margin-bottom:27px}.hero-kicker:before{content:"";width:42px;height:1px;background:var(--gold)}.hero h1{font:400 clamp(56px,7.8vw,112px)/.82 var(--serif);letter-spacing:-.055em;margin:0 0 30px;max-width:1000px}.hero-sub{font-size:11px;letter-spacing:.24em;color:#e1d5c8;margin:0 0 40px}.hero-bottom{display:flex;align-items:center;gap:25px}.cta{display:inline-flex;align-items:center;gap:20px;padding:17px 21px;border:1px solid rgba(185,154,99,.8);font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.3s}.cta span{font-size:17px;color:var(--gold);transition:transform .3s}.cta:hover{background:var(--gold);color:var(--wine-dark)}.cta:hover span{transform:translateX(5px);color:var(--wine-dark)}.hero-note{font-size:9px;letter-spacing:.16em;color:#c3b6aa}.scroll-mark{position:absolute;right:5vw;bottom:7vh;z-index:2;writing-mode:vertical-rl;font-size:8px;letter-spacing:.25em;color:#cbbba9}.scroll-mark:after{content:"";height:55px;width:1px;background:var(--gold);display:inline-block;margin-top:15px;align-self:center}
-@keyframes heroDrift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.09) translateX(-1.2%)}}
-/* intro */
-.intro{background:var(--ivory);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.intro-copy h2{font:400 clamp(45px,6vw,82px)/.95 var(--serif);margin:22px 0 28px;letter-spacing:-.04em}.intro-copy p{font-size:13px;line-height:2.1;color:#645852;max-width:480px}.intro-side{position:relative;padding:0 0 50px 50px}.intro-side img{width:100%;height:510px;object-fit:cover;filter:brightness(.85)}.intro-side:before{content:"";position:absolute;left:0;bottom:0;width:55%;height:66%;border:1px solid #b99a63;z-index:0}.intro-side img{position:relative;z-index:1}.intro-caption{position:absolute;z-index:2;bottom:18px;right:0;background:var(--wine);padding:17px 22px;font:400 18px var(--serif);letter-spacing:.08em;color:var(--ivory)}
-/* statement */
-.statement{min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(28,13,18,.82),rgba(28,13,18,.82)),url('images/the-lounge.jpg') center/cover fixed}.statement blockquote{font:400 clamp(35px,5.8vw,76px)/1.05 var(--serif);max-width:1000px;margin:24px auto 0}.statement .eyebrow{margin:0}
-/* cards */
-.dark-section{background:#211319}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.feature-card{position:relative;min-height:520px;overflow:hidden;background:#302027;cursor:pointer}.feature-card img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:brightness(.72)}.feature-card:hover img{transform:scale(1.045);filter:brightness(.88)}.feature-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(17,8,12,.88))}.feature-info{position:absolute;z-index:2;left:34px;right:34px;bottom:32px}.feature-info .eyebrow{color:#d5b981}.feature-info h3{font:400 clamp(34px,4vw,54px)/1 var(--serif);margin:13px 0}.feature-info p{font-size:11px;line-height:1.8;color:#ddd0c4;max-width:360px;margin:0}.feature-arrow{position:absolute;right:34px;bottom:37px;z-index:3;font-size:24px;color:var(--gold);transition:transform .3s}.feature-card:hover .feature-arrow{transform:translateX(7px)}
-/* facilities */
-.facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.facility-card{position:relative;min-height:360px;overflow:hidden;cursor:pointer;background:#332129}.facility-card img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.68);transition:.7s}.facility-card:hover img{transform:scale(1.06);filter:brightness(.9)}.facility-card:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,8,11,.85))}.facility-card div{position:absolute;z-index:2;bottom:24px;left:25px;right:20px}.facility-card h3{font:400 30px var(--serif);margin:7px 0}.facility-card small{font-size:8px;letter-spacing:.2em;color:#d0b989}
-/* Guest access tiers */
-.access-section{margin-top:66px}.access-section+.access-section{margin-top:88px;padding-top:68px;border-top:1px solid rgba(108,29,49,.24)}
-.access-heading{display:grid;grid-template-columns:1fr minmax(260px,420px);align-items:end;gap:35px;margin-bottom:30px}
-.access-heading h3{font:400 clamp(30px,4vw,48px)/1.05 var(--serif);margin:12px 0 0;letter-spacing:-.02em}
-.access-heading p{font-size:12px;line-height:1.9;color:#88776e;margin:0;max-width:420px}
-.general-access .access-heading h3{color:#291a20}.suite-access .access-heading h3{color:var(--wine)}
-.facility-card{min-height:330px}
-/* VIP */
-.vip{display:grid;grid-template-columns:1.05fr .95fr;background:#e8e0d5;color:#23171b}.vip-image{min-height:640px;position:relative}.vip-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vip-copy{padding:clamp(45px,7vw,105px);display:flex;flex-direction:column;justify-content:center}.vip-copy h2{font:400 clamp(45px,5vw,72px)/.95 var(--serif);margin:20px 0}.vip-copy p{font-size:12px;line-height:2;color:#655850;max-width:430px}.vip-list{list-style:none;padding:0;margin:25px 0 35px;border-top:1px solid #c8bdae}.vip-list li{padding:14px 0;border-bottom:1px solid #c8bdae;font:400 20px var(--serif);display:flex;justify-content:space-between}.vip-list span{font:500 9px var(--sans);letter-spacing:.15em;color:#8d6c43;align-self:center}.vip .cta{color:#2a1a1f;border-color:#9f8155;align-self:flex-start}.vip .cta:hover{color:#fff}
-/* reservation */
-.reserve{background:linear-gradient(rgba(27,13,18,.73),rgba(27,13,18,.86)),url('images/hotel-exterior.png') center 58%/cover;text-align:center;padding:135px 7vw}.reserve h2{font:400 clamp(48px,7vw,94px)/.95 var(--serif);margin:18px 0}.reserve p{font-size:12px;line-height:1.9;color:#c8bcb0;max-width:500px;margin:0 auto 35px}.reserve-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-/* info / footer */
-.info{background:#e9e1d5;color:#25191d;padding:100px 7.2vw}.info-top{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-bottom:60px}.info h2{font:400 clamp(42px,5vw,65px)/.95 var(--serif);margin:15px 0}.faq-item{border-top:1px solid #c8bdb0}.faq-item:last-child{border-bottom:1px solid #c8bdb0}.faq-q{width:100%;padding:20px 0;background:none;border:0;display:flex;justify-content:space-between;text-align:left;color:#281b20;cursor:pointer;font-size:12px}.faq-q b{font-size:18px;color:#9d7b4d;font-weight:400}.faq-a{display:none;padding:0 35px 20px 0;font-size:11px;line-height:1.9;color:#6c5d55}.faq-item.open .faq-a{display:block}.contact-lines{font-size:12px;line-height:2;color:#685a52}.footer{background:#160d11;padding:40px 7.2vw 28px}.footer-main{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:35px}.footer-logo{font:400 48px var(--serif);letter-spacing:.13em}.footer-tag{font-size:9px;letter-spacing:.2em;color:#a99b91;margin-top:8px}.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:9px;letter-spacing:.14em;color:#c9bcb1}.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:20px;font-size:8px;letter-spacing:.12em;color:#8f8179}
-/* detail overlay */
-.detail{position:fixed;inset:0;z-index:100;background:#1b1014;overflow:auto;display:none}.detail.active{display:block;animation:fadeIn .35s ease}.detail-top{height:76px;position:sticky;top:0;z-index:4;background:rgba(24,13,17,.94);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line)}.detail-close{background:none;border:1px solid var(--line);padding:10px 16px;cursor:pointer;font-size:9px;letter-spacing:.16em}.detail-hero{height:65vh;min-height:420px;position:relative}.detail-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.68)}.detail-hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#1b1014)}.detail-title{position:absolute;z-index:2;bottom:40px;left:8vw}.detail-title h1{font:400 clamp(50px,8vw,105px)/.9 var(--serif);margin:12px 0}.detail-body{padding:70px 8vw 110px;max-width:1300px;margin:auto}.detail-intro{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-bottom:60px}.detail-intro p{font-size:13px;line-height:2;color:#c4b6aa;margin:0}.detail-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.detail-gallery img{width:100%;height:360px;object-fit:cover;cursor:zoom-in}.detail-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:45px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0}.detail-meta strong{display:block;font:400 23px var(--serif);margin-bottom:8px}.detail-meta span{font-size:9px;letter-spacing:.15em;color:var(--gold)}.detail-actions{margin-top:45px}
-/* lightbox */
-.lightbox{position:fixed;inset:0;z-index:120;background:rgba(8,5,7,.96);display:none;align-items:center;justify-content:center;padding:5vw}.lightbox.active{display:flex}.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain}.lightbox button{position:absolute;top:25px;right:30px;background:none;border:1px solid var(--line);padding:12px;cursor:pointer}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media(max-width:900px){.access-heading{grid-template-columns:1fr;gap:14px}.nav{gap:15px}.nav a{font-size:8px}.section{padding:100px 6vw}.facility-grid{grid-template-columns:repeat(2,1fr)}.vip{grid-template-columns:1fr 1fr}.vip-image{min-height:560px}.intro{gap:5vw}.intro-side img{height:430px}}
-@media(max-width:680px){.header{height:68px;padding:0 5vw}.header.scrolled{height:64px}.brand{min-width:0}.brand-word{font-size:22px}.brand img{width:26px;height:26px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(25,14,18,.98);padding:24px 7vw 30px;flex-direction:column;align-items:flex-start;gap:23px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{font-size:10px}.header-right{gap:10px}.book-link{display:none}.hero{min-height:680px;height:92svh}.hero:before{background-position:58% center}.hero-content{padding:0 7vw 13vh}.hero h1{font-size:clamp(52px,13vw,82px)}.hero-sub{font-size:9px;letter-spacing:.17em}.hero-note{display:none}.scroll-mark{right:5vw;bottom:5vh}.section{padding:85px 7vw}.section-head{display:block;margin-bottom:32px}.section-head p{margin-top:20px}.intro{grid-template-columns:1fr;gap:38px}.intro-side{padding:0 0 30px 25px}.intro-side img{height:390px}.intro-caption{font-size:15px;bottom:0}.statement{min-height:340px;background-attachment:scroll}.cards{grid-template-columns:1fr}.feature-card{min-height:440px}.facility-grid{grid-template-columns:1fr 1fr;gap:9px}.facility-card{min-height:245px}.access-section{margin-top:48px}.access-section+.access-section{margin-top:60px;padding-top:48px}.facility-card div{left:15px;bottom:16px}.facility-card h3{font-size:23px}.facility-card small{font-size:7px}.vip{grid-template-columns:1fr}.vip-image{min-height:390px}.vip-copy{padding:65px 7vw}.reserve{padding:95px 7vw}.info{padding:80px 7vw}.info-top{grid-template-columns:1fr;gap:45px;margin-bottom:40px}.footer-main{display:block}.footer-links{margin-top:30px}.footer-bottom{display:block;line-height:2.2}.detail-top{height:65px}.detail-hero{height:54vh;min-height:360px}.detail-title{left:7vw;bottom:30px}.detail-body{padding:45px 7vw 80px}.detail-intro{grid-template-columns:1fr;gap:20px;margin-bottom:40px}.detail-gallery{grid-template-columns:1fr}.detail-gallery img{height:300px}.detail-meta{grid-template-columns:1fr;gap:20px}.detail-meta div{display:flex;justify-content:space-between;align-items:center}.detail-meta strong{margin:0}.detail-actions .cta{width:100%;justify-content:space-between}}
-
-/* Language-aware typography: each text run is tagged by its writing system. */
-html,body{font-family:'Paganini','SUIT',serif}
-:lang(ko),[lang="ko"],.font-ko{font-family:'SUIT',sans-serif!important;font-weight:500}
-:lang(en),[lang="en"],.font-en{font-family:'Paganini',serif!important;font-weight:400}
-button,input,select,textarea{font:inherit}
-.detail-gallery{align-items:start}.detail-gallery img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#211319}
-@media(max-width:680px){.detail-gallery img{height:auto;max-height:none;object-fit:contain}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-@font-face{font-family:'Zen Serif';src:url('./fonts/zen-serif-regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-/* Korean headings use the supplied Zen Serif typeface */
-:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) h4,:lang(ko) .section-head h2,:lang(ko) .access-heading h3,:lang(ko) .detail-title h1{font-family:'Zen Serif',serif!important;font-weight:400}
-.access-heading p{color:#55464c;font-weight:500}
-.general-access .access-heading h3{color:#24151b}
-.suite-access .access-heading h3{color:#741d3a}
-.general-access .access-heading .eyebrow{color:#745126}
-.suite-access .access-heading .eyebrow{color:#741d3a}
-
-</style>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/paganini-regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="fonts/SUIT-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="images/web/hotel-exterior.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/detail.css">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M15 4 7 12l8 8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.4 7.2 7.1 3.3-7.1 3.3L12 22.5l-2.4-7.2L2.5 12l7.1-3.3z"/></symbol>
+</svg>
+
+<a class="skip" href="#home" data-i18n="skip">Skip to content</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner"><img src="logo/logo_main.png" alt=""><div class="preloader-line"><i></i></div></div>
+</div>
+<div class="curtain" id="curtain" aria-hidden="true"><img src="logo/logo_main.png" alt=""></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i data-i18n="viewLabel">VIEW</i></div>
+
+<!-- ============ HEADER ============ -->
 <header class="header" id="header">
-  <a class="brand" href="#home" aria-label="VESPER home"><span class="brand-word">VESPER</span></a>
-  <nav class="nav" id="nav">
-    <a href="#hotel" data-i18n="navHotel">HOTEL</a><a href="#rooms" data-i18n="navRooms">ROOMS</a><a href="#facilities" data-i18n="navFacilities">FACILITIES</a><a href="#experience" data-i18n="navExperience">EXPERIENCE</a><a href="#information" data-i18n="navInfo">INFORMATION</a>
-  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i></span><span class="label" data-i18n="menu">MENU</span></button>
+  <a class="brand" href="#home" aria-label="VESPER — home"><img src="logo/logo_main.png" alt="VESPER After Dark" width="111" height="34"></a>
   <div class="header-right">
-    <div class="lang"><button class="active" data-lang="en">EN</button><span>/</span><button data-lang="kr">KR</button></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" class="active" data-lang="en">EN</button><span>/</span><button type="button" data-lang="kr">KR</button></div>
     <a class="book-link" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener" data-i18n="book">RESERVATION ↗</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
   </div>
+  <div class="header-progress" id="progress"></div>
 </header>
 
+<!-- ============ FULL-SCREEN MENU ============ -->
+<nav class="menu" id="menu" aria-label="Main" aria-hidden="true">
+  <button class="menu-close" id="menuClose" type="button"><i aria-hidden="true"></i><span data-i18n="menuClose">CLOSE</span></button>
+  <div class="menu-nav" id="menuNav">
+    <a href="#hotel" data-preview="reception" style="--i:0"><small>01</small><span class="t" data-i18n="navHotel">HOTEL</span></a>
+    <a href="#rooms" data-preview="midnight-suite-cover" style="--i:1"><small>02</small><span class="t" data-i18n="navRooms">ROOMS</span></a>
+    <a href="#dining" data-preview="restaurant" style="--i:2"><small>03</small><span class="t" data-i18n="navDining">DINING</span></a>
+    <a href="#facilities" data-preview="indoor-pool" style="--i:3"><small>04</small><span class="t" data-i18n="navFacilities">FACILITIES</span></a>
+    <a href="#experience" data-preview="outdoor-pool-01" style="--i:4"><small>05</small><span class="t" data-i18n="navExperience">EXPERIENCE</span></a>
+    <a href="#information" data-preview="hotel-exterior" style="--i:5"><small>06</small><span class="t" data-i18n="navInfo">INFORMATION</span></a>
+  </div>
+  <div class="menu-side" aria-hidden="true">
+    <div class="menu-preview" id="menuPreview">
+      <img data-for="reception" src="images/web/reception.webp" alt="" loading="lazy"><img data-for="midnight-suite-cover" src="images/web/midnight-suite-cover.webp" alt="" loading="lazy"><img data-for="restaurant" src="images/web/restaurant.webp" alt="" loading="lazy"><img data-for="indoor-pool" src="images/web/indoor-pool.webp" alt="" loading="lazy"><img data-for="outdoor-pool-01" src="images/web/outdoor-pool-01.webp" alt="" loading="lazy"><img data-for="hotel-exterior" src="images/web/hotel-exterior.webp" alt="" loading="lazy">
+    </div>
+    <div class="menu-foot"><div><span class="eyebrow" data-i18n="reserveEyebrow">YOUR NIGHT BEGINS HERE</span><a class="text-link" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="reserveCta">MAKE AN INQUIRY</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a></div><span>NO SUNRISE REQUIRED <svg class="cross"><use href="#i-cross"/></svg></span></div>
+  </div>
+  <div class="menu-mobile-foot"><a class="text-link" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="reserveCta">MAKE AN INQUIRY</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a><span>INSTAGRAM</span></div>
+</nav>
+
 <main id="home">
-<section class="hero">
+
+<!-- ============ HERO ============ -->
+<section class="hero grain" id="hero" aria-label="VESPER">
+  <div class="hero-media" id="heroMedia"><img src="images/web/hotel-exterior.webp" alt="VESPER hotel exterior at night" fetchpriority="high"></div>
   <div class="hero-content">
-    <div class="hero-kicker" data-i18n="heroKicker">PRIVATE NIGHT RESORT · EST. AFTER DARK</div>
-    <h1 class="serif">A HOTEL FOR<br>LIFE AFTER DARK.</h1>
-    <p class="hero-sub" data-i18n="heroSub">NO SUNRISE REQUIRED ✠</p>
-    <div class="hero-bottom"><a class="cta" href="#hotel"><span data-i18n="discover">DISCOVER VESPER</span><span>↗</span></a><span class="hero-note" data-i18n="heroNote">A PRIVATE WORLD, AFTER DARK.</span></div>
+    <div class="eyebrow hero-kicker hero-fade" style="--d:300" data-i18n="heroKicker">PRIVATE NIGHT RESORT · EST. AFTER DARK</div>
+    <h1 class="display-xl" data-split="rise" data-hero style="--d:350">A HOTEL FOR<br>LIFE AFTER DARK.</h1>
+    <div class="hero-row">
+      <a class="cta hero-fade" style="--d:1100" href="#hotel"><span data-i18n="discover">DISCOVER VESPER</span><svg><use href="#i-arrow"/></svg></a>
+      <p class="hero-sub hero-fade" style="--d:1250"><span data-i18n="heroSub">NO SUNRISE REQUIRED ✠</span></p>
+      <p class="hero-note hero-fade" style="--d:1350" data-i18n="heroNote">A PRIVATE WORLD, AFTER DARK.</p>
+    </div>
   </div>
-  <div class="scroll-mark">SCROLL TO DISCOVER</div>
+  <div class="scroll-hint hero-fade" style="--d:1500" aria-hidden="true"><span data-i18n="scroll">SCROLL</span><i></i></div>
 </section>
 
-<section class="section intro reveal" id="hotel">
+<!-- ============ HOTEL / BRAND STORY ============ -->
+<section class="section intro on-light" id="hotel">
   <div class="intro-copy">
-    <div class="eyebrow" data-i18n="introEyebrow">THE ART OF LIVING AFTER DARK</div>
-    <h2 data-i18n="introTitle">A private world,<br>after dark.</h2>
-    <p data-i18n="introText">Beyond the ordinary rhythm of the day lies a place shaped for those who come alive at night. VESPER is a private retreat where timeless hospitality, considered design and the quiet art of disappearing meet.</p>
-    <a class="cta" href="#experience"><span data-i18n="exploreExperience">EXPLORE THE EXPERIENCE</span><span>↗</span></a>
-  </div>
-  <div class="intro-side"><img src="images/reception.jpg" alt="VESPER reception"><div class="intro-caption">THE HOUSE OF VESPER</div></div>
-</section>
-
-<section class="statement section reveal">
-  <div><div class="eyebrow" data-i18n="statementEyebrow">ONLY THE NIGHT KNOWS</div><blockquote data-i18n="statement">“Some places are made to be found.<br>Others are made to disappear into.”</blockquote></div>
-</section>
-
-<section class="section dark-section reveal" id="rooms">
-  <div class="section-head"><div><div class="eyebrow" data-i18n="roomsEyebrow">REST, REDEFINED</div><h2 data-i18n="roomsTitle">Rooms & Suites</h2></div><p data-i18n="roomsIntro">A considered sanctuary for every kind of night. Discover spaces where privacy, comfort and atmosphere exist in perfect balance.</p></div>
-  <div class="cards">
-    <article class="feature-card" data-detail="deluxe"><img src="images/vesper-deluxe-room.jpg" alt="Vesper Deluxe room"><div class="feature-info"><div class="eyebrow">01 / GENERAL ROOM</div><h3>Vesper Deluxe</h3><p data-i18n="deluxeDesc">An intimate retreat with understated elegance and every essential comfort.</p></div><span class="feature-arrow">↗</span></article>
-    <article class="feature-card" data-detail="suite"><img src="images/midnight-suite-room.jpg" alt="Midnight Suite"><div class="feature-info"><div class="eyebrow">02 / PRIVATE SUITE</div><h3>Midnight Suite</h3><p data-i18n="suiteDesc">A secluded residence with generous space and private moments after dark.</p></div><span class="feature-arrow">↗</span></article>
-  </div>
-</section>
-
-<section class="section reveal" id="facilities">
-  <div class="section-head"><div><div class="eyebrow" data-i18n="facEyebrow">BEYOND THE ROOM</div><h2 data-i18n="facTitle">Facilities</h2></div><p data-i18n="facIntro">Discover the spaces and services available during your stay, according to your room category.</p></div>
-  <div class="access-section general-access"><div class="access-heading"><div><div class="eyebrow" data-i18n="generalEyebrow">VESPER DELUXE</div><h3 data-i18n="generalTitle">FOR GENERAL GUESTS</h3></div><p data-i18n="generalIntro">Shared hotel facilities and services available to general room guests. Some services may require advance enquiry.</p></div>
-    <div class="facility-grid">
-      <article class="facility-card" data-detail="restaurant"><img src="images/restaurant.jpg" alt="Restaurant"><div><small>DINING</small><h3>Vesper Restaurant</h3></div></article>
-      <article class="facility-card" data-detail="lounge"><img src="images/the-lounge.jpg" alt="The Lounge"><div><small>GATHER</small><h3>The Lounge</h3></div></article>
-      <article class="facility-card" data-detail="indoorpool"><img src="images/indoor-pool.jpg" alt="Indoor Pool"><div><small>WELLNESS</small><h3>Indoor Pool</h3></div></article>
-      <article class="facility-card" data-detail="publicspa"><img src="images/public-spa.jpg" alt="Public Spa"><div><small>RESTORE</small><h3>Public Spa</h3></div></article>
+    <div class="eyebrow" data-reveal data-i18n="introEyebrow">THE ART OF LIVING AFTER DARK</div>
+    <h2 class="display-l" data-split="rise" data-i18n="introTitle">A private world,<br>after dark.</h2>
+    <p class="lede" data-reveal style="--d:150" data-i18n="introText">Beyond the ordinary rhythm of the day lies a place shaped for those who come alive at night.</p>
+    <a class="cta cta--dark" href="#experience" data-reveal style="--d:250"><span data-i18n="exploreExperience">EXPLORE THE EXPERIENCE</span><svg><use href="#i-arrow"/></svg></a>
+    <div class="stats" data-reveal style="--d:200">
+      <div class="stat"><b data-count="2">02</b><span data-i18n="statRooms">Room categories</span></div>
+      <div class="stat"><b data-count="8">08</b><span data-i18n="statFacilities">Facilities</span></div>
+      <div class="stat"><b data-count="4">04</b><span data-i18n="statPrivate">Private services</span></div>
     </div>
   </div>
-  <div class="access-section suite-access"><div class="access-heading"><div><div class="eyebrow" data-i18n="suiteEyebrow">MIDNIGHT SUITE</div><h3 data-i18n="suiteTitle">FOR SUITE GUESTS</h3></div><p data-i18n="suiteIntro">Suite guests may enjoy the shared facilities above, together with the following private and selected experiences. Access remains subject to the arrangements stated for each service.</p></div>
-    <div class="facility-grid">
-      <article class="facility-card" data-detail="suitespa"><img src="images/suite-exclusive-spa.jpg" alt="Suite-exclusive Spa"><div><small>SUITE EXCLUSIVE</small><h3>Suite-exclusive Spa</h3></div></article>
-      <article class="facility-card" data-detail="dining"><img src="images/private-dining.jpg" alt="Private Dining"><div><small>BY ADVANCE ARRANGEMENT</small><h3>Private Dining</h3></div></article>
-      <article class="facility-card" data-detail="outdoorpool"><img src="images/outdoor-pool.jpg" alt="Outdoor Pool"><div><small>SEASONAL / SELECT GUESTS</small><h3>Outdoor Pool</h3></div></article>
-      <article class="facility-card" data-detail="viprestaurant"><img src="images/vip-private-restaurant.jpg" alt="VIP Restaurant"><div><small>VIP EXPERIENCE</small><h3>VIP Restaurant</h3></div></article>
+  <div class="intro-visual">
+    <div class="media m1" data-reveal><div class="media-inner" data-parallax=".07"><img src="images/web/reception.webp" alt="VESPER reception" loading="lazy" decoding="async" style="object-position:48% 50%"></div></div>
+    <div class="media m2" data-reveal style="--d:250"><div class="media-inner" data-parallax=".14"><img src="images/web/the-lounge.webp" alt="The Lounge" loading="lazy" decoding="async" style="object-position:62% 50%"></div></div>
+    <div class="intro-cap" data-reveal="fade" style="--d:600">THE HOUSE OF VESPER</div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="section statement grain" aria-label="Statement">
+  <div class="media media--static" aria-hidden="true"><div class="media-inner" data-parallax=".1"><img src="images/web/the-lounge.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="statement-in">
+    <div class="eyebrow eyebrow--bare" data-reveal data-i18n="statementEyebrow">ONLY THE NIGHT KNOWS</div>
+    <blockquote data-split="scrub" data-i18n="statement">“Some places are made to be found.<br>Others are made to disappear into.”</blockquote>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="section rooms" id="rooms">
+  <div class="sec-head">
+    <div class="l"><div class="eyebrow" data-reveal data-i18n="roomsEyebrow">REST, REDEFINED</div><h2 class="display-l" data-split="rise" data-i18n="roomsTitle">Rooms & Suites</h2></div>
+    <div class="r"><p class="lede" data-reveal data-i18n="roomsIntro">A considered sanctuary for every kind of night.</p></div>
+  </div>
+
+  <article class="spread">
+    <div class="s-visual">
+      <a class="media main" href="#detail-deluxe" data-detail="deluxe" data-cursor data-reveal aria-label="Vesper Deluxe"><div class="media-inner" data-parallax=".08"><img src="images/web/vesper-deluxe-cover.webp" alt="Vesper Deluxe room" loading="lazy" decoding="async"></div></a>
+      <div class="media sub" data-reveal style="--d:300" aria-hidden="true"><div class="media-inner" data-parallax=".16"><img src="images/web/vesper-deluxe-room-03.webp" alt="" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="s-copy">
+      <span class="s-index" data-reveal="fade">01</span>
+      <div class="eyebrow" data-reveal>GENERAL ROOM</div>
+      <h3 class="display-m" data-split="rise">Vesper Deluxe</h3>
+      <p data-reveal data-i18n="deluxeDesc">An intimate retreat with understated elegance and every essential comfort.</p>
+      <a class="text-link" href="#detail-deluxe" data-detail="deluxe" data-reveal><span data-i18n="roomLink">DISCOVER THE ROOM</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </article>
+
+  <article class="spread spread--rev">
+    <div class="s-visual">
+      <a class="media main" href="#detail-suite" data-detail="suite" data-cursor data-reveal aria-label="Midnight Suite"><div class="media-inner" data-parallax=".08"><img src="images/web/midnight-suite-cover.webp" alt="Midnight Suite" loading="lazy" decoding="async"></div></a>
+      <div class="media sub" data-reveal style="--d:300" aria-hidden="true"><div class="media-inner" data-parallax=".16"><img src="images/web/midnight-suite-pool.webp" alt="" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="s-copy">
+      <span class="s-index" data-reveal="fade">02</span>
+      <div class="eyebrow" data-reveal>PRIVATE SUITE</div>
+      <h3 class="display-m" data-split="rise">Midnight Suite</h3>
+      <p data-reveal data-i18n="suiteDesc">A secluded residence with generous space and private moments after dark.</p>
+      <a class="text-link" href="#detail-suite" data-detail="suite" data-reveal><span data-i18n="suiteLink">DISCOVER THE SUITE</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </article>
+</section>
+
+<!-- ============ DINING ============ -->
+<section class="section dining on-paper" id="dining">
+  <div class="sec-head">
+    <div class="l"><div class="eyebrow" data-reveal data-i18n="diningEyebrow">AN EVENING TABLE</div><h2 class="display-l" data-split="rise" data-i18n="diningTitle">Dining</h2></div>
+    <div class="r"><p class="lede" data-reveal data-i18n="diningIntro">Every table at VESPER is arranged around the night.</p></div>
+  </div>
+  <div class="dining-grid">
+    <a class="d-item d1" href="#detail-restaurant" data-detail="restaurant">
+      <div class="media" data-reveal data-cursor><div class="media-inner" data-parallax=".06"><img src="images/web/restaurant.webp" alt="Vesper Restaurant" loading="lazy" decoding="async"></div></div>
+      <div class="cap"><h3>Vesper Restaurant</h3><span class="tag" data-i18n="accessGeneral">GENERAL GUESTS</span></div>
+    </a>
+    <a class="d-item d2" href="#detail-dining" data-detail="dining">
+      <div class="media" data-reveal data-cursor style="--d:150"><div class="media-inner" data-parallax=".1"><img src="images/web/private-dining.webp" alt="Private Dining" loading="lazy" decoding="async" style="object-position:30% 50%"></div></div>
+      <div class="cap"><h3>Private Dining</h3><span class="tag" data-i18n="accessSuite">SUITE GUESTS</span></div>
+    </a>
+    <a class="d-item d3" href="#detail-viprestaurant" data-detail="viprestaurant">
+      <div class="media" data-reveal data-cursor><div class="media-inner" data-parallax=".08"><img src="images/web/vip-restaurant.webp" alt="VIP Restaurant" loading="lazy" decoding="async"></div></div>
+      <div class="cap"><h3>VIP Restaurant</h3><span class="tag" data-i18n="accessSuite">SUITE GUESTS</span></div>
+    </a>
+    <p class="d-note" data-reveal data-i18n="a4">Yes. Private dining and selected VIP experiences are available by enquiry and advance arrangement.</p>
+  </div>
+</section>
+
+<!-- ============ FACILITIES ============ -->
+<section class="section facilities" id="facilities">
+  <div class="sec-head">
+    <div class="l"><div class="eyebrow" data-reveal data-i18n="facEyebrow">BEYOND THE ROOM</div><h2 class="display-l" data-split="rise" data-i18n="facTitle">Facilities</h2></div>
+    <div class="r"><p class="lede" data-reveal data-i18n="facIntro">Discover the spaces and services available during your stay.</p></div>
+  </div>
+  <div class="fac-layout">
+    <div class="fac-preview" id="facPreview" aria-hidden="true">
+      <img data-for="restaurant" src="images/web/restaurant.webp" alt="" loading="lazy"><img data-for="lounge" src="images/web/the-lounge.webp" alt="" loading="lazy"><img data-for="indoorpool" src="images/web/indoor-pool.webp" alt="" loading="lazy"><img data-for="publicspa" src="images/web/public-spa.webp" alt="" loading="lazy"><img data-for="suitespa" src="images/web/suite-spa.webp" alt="" loading="lazy"><img data-for="dining" src="images/web/private-dining.webp" alt="" loading="lazy"><img data-for="outdoorpool" src="images/web/outdoor-pool-01.webp" alt="" loading="lazy"><img data-for="viprestaurant" src="images/web/vip-restaurant.webp" alt="" loading="lazy">
+    </div>
+    <div class="fac-lists">
+      <div class="tier tier--general">
+        <div class="tier-head" data-reveal><div class="eyebrow" data-i18n="generalEyebrow">VESPER DELUXE</div><h3 data-i18n="generalTitle">FOR GENERAL GUESTS</h3><p data-i18n="generalIntro">Shared hotel facilities and services available to general room guests.</p></div>
+        <div class="fac-rows">
+          <a class="fac-row" href="#detail-restaurant" data-detail="restaurant" data-reveal><span class="n">01</span><img class="thumb" src="images/web/restaurant.webp" alt="" loading="lazy" decoding="async"><div><h4>Vesper Restaurant</h4><small>DINING</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-lounge" data-detail="lounge" data-reveal><span class="n">02</span><img class="thumb" src="images/web/the-lounge.webp" alt="" loading="lazy" decoding="async"><div><h4>The Lounge</h4><small>GATHER</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-indoorpool" data-detail="indoorpool" data-reveal><span class="n">03</span><img class="thumb" src="images/web/indoor-pool.webp" alt="" loading="lazy" decoding="async"><div><h4>Indoor Pool</h4><small>WELLNESS</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-publicspa" data-detail="publicspa" data-reveal><span class="n">04</span><img class="thumb" src="images/web/public-spa.webp" alt="" loading="lazy" decoding="async"><div><h4>Public Spa</h4><small>RESTORE</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="tier tier--suite">
+        <div class="tier-head" data-reveal><div class="eyebrow" data-i18n="suiteEyebrow">MIDNIGHT SUITE</div><h3 data-i18n="suiteTitle">FOR SUITE GUESTS</h3><p data-i18n="suiteIntro">Suite guests may enjoy the shared facilities above, together with the following private and selected experiences.</p></div>
+        <div class="fac-rows">
+          <a class="fac-row" href="#detail-suitespa" data-detail="suitespa" data-reveal><span class="n">05</span><img class="thumb" src="images/web/suite-spa.webp" alt="" loading="lazy" decoding="async"><div><h4>Suite-exclusive Spa</h4><small>SUITE EXCLUSIVE</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-dining" data-detail="dining" data-reveal><span class="n">06</span><img class="thumb" src="images/web/private-dining.webp" alt="" loading="lazy" decoding="async"><div><h4>Private Dining</h4><small>BY ADVANCE ARRANGEMENT</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-outdoorpool" data-detail="outdoorpool" data-reveal><span class="n">07</span><img class="thumb" src="images/web/outdoor-pool-01.webp" alt="" loading="lazy" decoding="async"><div><h4>Outdoor Pool</h4><small>SEASONAL / SELECT GUESTS</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+          <a class="fac-row" href="#detail-viprestaurant" data-detail="viprestaurant" data-reveal><span class="n">08</span><img class="thumb" src="images/web/vip-restaurant.webp" alt="" loading="lazy" decoding="async"><div><h4>VIP Restaurant</h4><small>VIP EXPERIENCE</small></div><svg class="arr"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="vip reveal" id="experience">
-  <div class="vip-image"><img src="images/vip-private-restaurant.jpg" alt="VIP private restaurant"></div>
-  <div class="vip-copy">
-    <div class="eyebrow" data-i18n="vipEyebrow">AN INVITATION, NOT AN AMENITY</div>
-    <h2 data-i18n="vipTitle">The art of<br>being unseen.</h2>
-    <p data-i18n="vipText">For guests seeking a more secluded stay, VESPER offers a collection of private experiences designed around discretion, personal attention and the freedom of the night.</p>
-    <ul class="vip-list"><li><span data-i18n="vip1">Private Dining</span><span>01</span></li><li><span data-i18n="vip2">Suite-exclusive Spa</span><span>02</span></li><li><span data-i18n="vip3">Private Outdoor Pool</span><span>03</span></li><li><span data-i18n="vip4">Personal Guest Service</span><span>04</span></li></ul>
-    <a class="cta" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="vipCta">PRIVATE INQUIRY</span><span>↗</span></a>
+<!-- ============ EXPERIENCE ============ -->
+<section class="section exp grain" id="experience">
+  <div class="media media--static" aria-hidden="true"><div class="media-inner" data-parallax=".1"><img src="images/web/outdoor-pool-01.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="exp-copy">
+    <div class="eyebrow" data-reveal data-i18n="vipEyebrow">AN INVITATION, NOT AN AMENITY</div>
+    <h2 class="display-l" data-split="rise" data-i18n="vipTitle">The art of<br>being unseen.</h2>
+    <p class="lede" data-reveal data-i18n="vipText">For guests seeking a more secluded stay, VESPER offers a collection of private experiences.</p>
+    <ul class="exp-list">
+      <li data-reveal><span data-i18n="vip1">Private Dining</span><span>01</span></li>
+      <li data-reveal style="--d:90"><span data-i18n="vip2">Suite-exclusive Spa</span><span>02</span></li>
+      <li data-reveal style="--d:180"><span data-i18n="vip3">Private Outdoor Pool</span><span>03</span></li>
+      <li data-reveal style="--d:270"><span data-i18n="vip4">Personal Guest Service</span><span>04</span></li>
+    </ul>
+    <a class="cta" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener" data-reveal><span data-i18n="vipCta">PRIVATE INQUIRY</span><svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-<section class="reserve reveal" id="reserve">
-  <div class="eyebrow" data-i18n="reserveEyebrow">YOUR NIGHT BEGINS HERE</div>
-  <h2 data-i18n="reserveTitle">Stay after dark.</h2>
-  <p data-i18n="reserveText">A limited collection of rooms. A world apart from the ordinary. Contact our team to begin planning your stay at VESPER.</p>
-  <div class="reserve-actions"><a class="cta" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="reserveCta">MAKE AN INQUIRY</span><span>↗</span></a><a class="cta" href="#information"><span data-i18n="infoCta">GUEST INFORMATION</span><span>↗</span></a></div>
-</section>
-
-<section class="info" id="information">
-  <div class="info-top">
-    <div><div class="eyebrow" data-i18n="infoEyebrow">BEFORE YOUR ARRIVAL</div><h2 data-i18n="infoTitle">A few things<br>to know.</h2><p class="contact-lines" data-i18n="infoText">For reservations and guest enquiries, please contact VESPER through our official channel.<br>Our team will assist with availability and service details.</p><a class="cta" style="color:#2a1a1f;border-color:#9f8155;margin-top:18px" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="contactCta">CONTACT VESPER</span><span>↗</span></a></div>
-    <div><div class="eyebrow" data-i18n="faqEyebrow">GUEST QUESTIONS</div><h2 data-i18n="faqTitle">Frequently asked.</h2>
-      <div class="faq-item"><button class="faq-q"><span data-i18n="q1">How can I make a reservation?</span><b>+</b></button><div class="faq-a" data-i18n="a1">Use the reservation or inquiry links on this website to contact VESPER through our official Instagram channel. Availability is confirmed directly by the hotel team.</div></div>
-      <div class="faq-item"><button class="faq-q"><span data-i18n="q2">What is the difference between rooms and suites?</span><b>+</b></button><div class="faq-a" data-i18n="a2">Vesper Deluxe offers an intimate guest room experience. Midnight Suite provides a more spacious private stay with suite-exclusive services. Please enquire for current details.</div></div>
-      <div class="faq-item"><button class="faq-q"><span data-i18n="q3">Are some facilities exclusive to suite guests?</span><b>+</b></button><div class="faq-a" data-i18n="a3">Selected services and facilities are reserved for suite guests or require advance arrangements. Please contact the hotel before your visit.</div></div>
-      <div class="faq-item"><button class="faq-q"><span data-i18n="q4">Can I enquire about private dining?</span><b>+</b></button><div class="faq-a" data-i18n="a4">Yes. Private dining and selected VIP experiences are available by enquiry and advance arrangement.</div></div>
+<!-- ============ RESERVE ============ -->
+<section class="section reserve grain" id="reserve">
+  <div class="media media--static" aria-hidden="true"><div class="media-inner" data-parallax=".08"><img src="images/web/hotel-exterior.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 58%"></div></div>
+  <div class="reserve-in">
+    <div class="eyebrow" data-reveal data-i18n="reserveEyebrow">YOUR NIGHT BEGINS HERE</div>
+    <h2 class="display-xl" data-split="rise" data-i18n="reserveTitle">Stay after dark.</h2>
+    <p class="lede" data-reveal data-i18n="reserveText">A limited collection of rooms. A world apart from the ordinary.</p>
+    <div class="reserve-actions" data-reveal style="--d:150">
+      <a class="cta cta--solid" data-magnetic href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span data-i18n="reserveCta">MAKE AN INQUIRY</span><svg><use href="#i-arrow"/></svg></a>
+      <a class="cta cta--ghost" data-magnetic href="#information"><span data-i18n="infoCta">GUEST INFORMATION</span><svg><use href="#i-arrow"/></svg></a>
     </div>
   </div>
-  <div class="rule"></div>
-  <div style="display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;padding-top:25px;font-size:10px;color:#76675e"><span>VESPER HOTEL & RESORT</span><span>NO SUNRISE REQUIRED ✠</span><span>EN / KR</span></div>
+</section>
+
+<!-- ============ INFORMATION ============ -->
+<section class="section info on-light" id="information">
+  <div class="info-grid">
+    <div class="info-l">
+      <div class="eyebrow" data-reveal data-i18n="infoEyebrow">BEFORE YOUR ARRIVAL</div>
+      <h2 class="display-m" data-split="rise" data-i18n="infoTitle">A few things<br>to know.</h2>
+      <p class="lede" data-reveal data-i18n="infoText">For reservations and guest enquiries, please contact VESPER through our official channel.</p>
+      <a class="cta cta--dark" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener" data-reveal><span data-i18n="contactCta">CONTACT VESPER</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="info-r">
+      <div class="eyebrow" data-reveal data-i18n="faqEyebrow">GUEST QUESTIONS</div>
+      <h2 class="display-s" data-split="rise" data-i18n="faqTitle">Frequently asked.</h2>
+      <div class="faq" id="faq">
+        <div class="faq-item" data-reveal><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1"><span data-i18n="q1">How can I make a reservation?</span><i class="pm" aria-hidden="true"></i></button><div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p data-i18n="a1">Use the reservation or inquiry links on this website.</p></div></div></div>
+        <div class="faq-item" data-reveal><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2"><span data-i18n="q2">What is the difference between rooms and suites?</span><i class="pm" aria-hidden="true"></i></button><div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p data-i18n="a2">Vesper Deluxe offers an intimate guest room experience.</p></div></div></div>
+        <div class="faq-item" data-reveal><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3"><span data-i18n="q3">Are some facilities exclusive to suite guests?</span><i class="pm" aria-hidden="true"></i></button><div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p data-i18n="a3">Selected services and facilities are reserved for suite guests.</p></div></div></div>
+        <div class="faq-item" data-reveal><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4"><span data-i18n="q4">Can I enquire about private dining?</span><i class="pm" aria-hidden="true"></i></button><div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p data-i18n="a4">Yes. Private dining and selected VIP experiences are available by enquiry.</p></div></div></div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="footer-main"><div><div class="footer-logo">VESPER</div><div class="footer-tag">A HOTEL FOR LIFE AFTER DARK.</div></div><div class="footer-links"><a href="#hotel">HOTEL</a><a href="#rooms">ROOMS</a><a href="#facilities">FACILITIES</a><a href="#experience">EXPERIENCE</a><a href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div></div>
-  <div class="footer-bottom"><span>© 2026 VESPER HOTEL & RESORT. ALL RIGHTS RESERVED.</span><span>NO SUNRISE REQUIRED ✠</span></div>
+  <div class="footer-top">
+    <div class="footer-tag" data-reveal>A HOTEL FOR<br>LIFE AFTER DARK.</div>
+    <div class="footer-cols" data-reveal style="--d:150">
+      <div><h5>Explore</h5><a href="#hotel" data-i18n="navHotel">HOTEL</a><a href="#rooms" data-i18n="navRooms">ROOMS</a><a href="#dining" data-i18n="navDining">DINING</a><a href="#facilities" data-i18n="navFacilities">FACILITIES</a></div>
+      <div><h5>Guest</h5><a href="#experience" data-i18n="navExperience">EXPERIENCE</a><a href="#information" data-i18n="navInfo">INFORMATION</a><a href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div>
+    </div>
+  </div>
+  <a class="footer-mark" href="#home" aria-label="VESPER — back to top"><img src="logo/logo_main.png" alt="VESPER After Dark" width="2048" height="626" loading="lazy"></a>
+  <div class="footer-bottom">
+    <span>© 2026 VESPER HOTEL & RESORT. ALL RIGHTS RESERVED.</span>
+    <span>NO SUNRISE REQUIRED <svg class="cross"><use href="#i-cross"/></svg></span>
+    <a class="to-top" href="#home"><span data-i18n="backTop">BACK TO TOP</span><svg><use href="#i-up"/></svg></a>
+  </div>
 </footer>
 
-<div class="detail" id="detail" aria-hidden="true">
-  <div class="detail-top"><a class="brand" href="#home"><span class="brand-word">VESPER</span></a><button class="detail-close" id="detailClose">CLOSE ✕</button></div>
+<!-- ============ DETAIL OVERLAY & LIGHTBOX ============ -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="VESPER detail">
+  <div class="detail-bar" id="detailBar">
+    <a class="brand" href="#home" data-close aria-label="VESPER"><img src="logo/logo_main.png" alt="VESPER" width="98" height="30"></a>
+    <button class="detail-close" id="detailClose" type="button"><span data-i18n="dClose">CLOSE</span><i aria-hidden="true"></i></button>
+  </div>
   <div id="detailContent"></div>
 </div>
-<div class="lightbox" id="lightbox"><button id="lightboxClose">CLOSE ✕</button><img src="" alt="Expanded gallery image"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Gallery">
+  <button class="lb-btn lb-close" id="lbClose" type="button">CLOSE ✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+  <img src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
-<script>
-const copy={
-en:{
-navHotel:"HOTEL",navRooms:"ROOMS",navFacilities:"FACILITIES",navExperience:"EXPERIENCE",navInfo:"INFORMATION",book:"RESERVATION ↗",
-heroKicker:"PRIVATE NIGHT RESORT · EST. AFTER DARK",heroSub:"NO SUNRISE REQUIRED ✠",discover:"DISCOVER VESPER",heroNote:"A PRIVATE WORLD, AFTER DARK.",
-introEyebrow:"THE ART OF LIVING AFTER DARK",introTitle:"A private world,<br>after dark.",introText:"Beyond the ordinary rhythm of the day lies a place shaped for those who come alive at night. VESPER is a private retreat where timeless hospitality, considered design and the quiet art of disappearing meet.",exploreExperience:"EXPLORE THE EXPERIENCE",
-statementEyebrow:"ONLY THE NIGHT KNOWS",statement:"“Some places are made to be found.<br>Others are made to disappear into.”",
-roomsEyebrow:"REST, REDEFINED",roomsTitle:"Rooms & Suites",roomsIntro:"A considered sanctuary for every kind of night. Discover spaces where privacy, comfort and atmosphere exist in perfect balance.",deluxeDesc:"An intimate retreat with understated elegance and every essential comfort.",suiteDesc:"A secluded residence with generous space and private moments after dark.",
-facEyebrow:"BEYOND THE ROOM",facTitle:"Facilities",facIntro:"Discover the spaces and services available during your stay, according to your room category.",generalEyebrow:"VESPER DELUXE",generalTitle:"FOR GENERAL GUESTS",generalIntro:"Shared hotel facilities and services available to general room guests. Some services may require advance enquiry.",suiteEyebrow:"MIDNIGHT SUITE",suiteTitle:"FOR SUITE GUESTS",suiteIntro:"Suite guests may enjoy the shared facilities above, together with the following private and selected experiences. Access remains subject to the arrangements stated for each service.",
-vipEyebrow:"AN INVITATION, NOT AN AMENITY",vipTitle:"The art of<br>being unseen.",vipText:"For guests seeking a more secluded stay, VESPER offers a collection of private experiences designed around discretion, personal attention and the freedom of the night.",vip1:"Private Dining",vip2:"Suite-exclusive Spa",vip3:"Private Outdoor Pool",vip4:"Personal Guest Service",vipCta:"PRIVATE INQUIRY",
-reserveEyebrow:"YOUR NIGHT BEGINS HERE",reserveTitle:"Stay after dark.",reserveText:"A limited collection of rooms. A world apart from the ordinary. Contact our team to begin planning your stay at VESPER.",reserveCta:"MAKE AN INQUIRY",infoCta:"GUEST INFORMATION",
-infoEyebrow:"BEFORE YOUR ARRIVAL",infoTitle:"A few things<br>to know.",infoText:"For reservations and guest enquiries, please contact VESPER through our official channel.<br>Our team will assist with availability and service details.",contactCta:"CONTACT VESPER",faqEyebrow:"GUEST QUESTIONS",faqTitle:"Frequently asked.",q1:"How can I make a reservation?",a1:"Use the reservation or inquiry links on this website to contact VESPER through our official Instagram channel. Availability is confirmed directly by the hotel team.",q2:"What is the difference between rooms and suites?",a2:"Vesper Deluxe offers an intimate guest room experience. Midnight Suite provides a more spacious private stay with suite-exclusive services. Please enquire for current details.",q3:"Are some facilities exclusive to suite guests?",a3:"Selected services and facilities are reserved for suite guests or require advance arrangements. Please contact the hotel before your visit.",q4:"Can I enquire about private dining?",a4:"Yes. Private dining and selected VIP experiences are available by enquiry and advance arrangement."
-},
-kr:{
-generalTitle:"일반 객실 투숙객 이용 시설",generalIntro:"일반 객실 투숙객이 이용할 수 있는 공용 시설 및 서비스입니다. 일부 서비스는 사전 문의가 필요할 수 있습니다.",suiteTitle:"스위트룸 투숙객 이용 시설",suiteIntro:"스위트룸 투숙객은 위 공용 시설과 함께 아래의 프라이빗 및 일부 특별 서비스를 이용할 수 있습니다. 서비스별 이용 조건을 확인해 주세요.",
-navHotel:"호텔 소개",navRooms:"객실",navFacilities:"부대시설",navExperience:"특별한 경험",navInfo:"이용 안내",book:"예약 문의 ↗",
-heroKicker:"프라이빗 나이트 리조트 · 밤을 위한 공간",heroSub:"NO SUNRISE REQUIRED ✠",discover:"베스퍼 둘러보기",heroNote:"밤이 시작되는 프라이빗 월드.",
-introEyebrow:"밤을 살아가는 방식",introTitle:"밤을 위한<br>프라이빗 월드.",introText:"일상의 리듬을 벗어난 곳, 밤에 깨어나는 이들을 위해 설계된 공간. VESPER는 시간을 초월한 환대와 섬세한 디자인, 온전히 자신에게 집중할 수 있는 고요한 경험이 만나는 프라이빗 호텔입니다.",exploreExperience:"베스퍼의 경험 살펴보기",
-statementEyebrow:"밤만이 알고 있는 이야기",statement:"“어떤 장소는 발견되기 위해 존재하고,<br>어떤 장소는 그 안으로 사라지기 위해 존재한다.”",
-roomsEyebrow:"새롭게 정의하는 휴식",roomsTitle:"객실 & 스위트",roomsIntro:"밤의 다양한 순간을 위한 섬세한 안식처. 프라이버시와 편안함, 분위기가 균형을 이루는 공간을 만나보세요.",deluxeDesc:"절제된 우아함과 필요한 모든 편안함을 갖춘 아늑한 객실.",suiteDesc:"여유로운 공간과 밤의 특별한 순간을 위한 프라이빗 레지던스.",
-facEyebrow:"객실 너머의 경험",facTitle:"부대시설",facIntro:"객실 등급에 따라 이용할 수 있는 시설과 서비스를 확인해 보세요.",generalEyebrow:"VESPER DELUXE",generalTitle:"일반 객실 투숙객 이용 시설",generalIntro:"일반 객실 투숙객이 이용할 수 있는 공용 시설 및 서비스입니다. 일부 시설은 사전 문의가 필요할 수 있습니다.",suiteEyebrow:"MIDNIGHT SUITE",suiteTitle:"스위트룸 투숙객 이용 시설",suiteIntro:"스위트룸 투숙객은 위 공용 시설과 함께 아래의 프라이빗 및 일부 고객 대상 서비스를 이용할 수 있습니다. 각 서비스에 명시된 이용 및 예약 조건을 확인해 주세요.",
-vipEyebrow:"편의가 아닌 특별한 초대",vipTitle:"드러나지 않는<br>우아함의 기술.",vipText:"더욱 은밀하고 여유로운 투숙을 원하는 고객을 위해 VESPER는 프라이버시와 세심한 응대, 밤의 자유로움을 중심으로 한 특별한 경험을 제공합니다.",vip1:"프라이빗 다이닝",vip2:"스위트 전용 스파",vip3:"프라이빗 야외 수영장",vip4:"개인 맞춤 게스트 서비스",vipCta:"VIP 문의하기",
-reserveEyebrow:"당신의 밤이 시작되는 곳",reserveTitle:"밤에 머무르세요.",reserveText:"한정된 객실, 일상과 분리된 특별한 세계. VESPER에서의 투숙을 계획하려면 호텔로 문의해 주세요.",reserveCta:"예약 및 문의하기",infoCta:"이용 안내",
-infoEyebrow:"방문 전 확인해 주세요",infoTitle:"투숙 전<br>알아둘 사항.",infoText:"예약 및 투숙 관련 문의는 VESPER 공식 채널을 통해 연락해 주세요.<br>객실 가능 여부와 서비스 정보를 안내해 드립니다.",contactCta:"VESPER 문의하기",faqEyebrow:"고객 문의",faqTitle:"자주 묻는 질문.",q1:"예약은 어떻게 진행하나요?",a1:"홈페이지의 예약 또는 문의 링크를 통해 VESPER 공식 인스타그램으로 연락해 주세요. 객실 가능 여부는 호텔 담당자가 직접 확인해 드립니다.",q2:"객실과 스위트의 차이는 무엇인가요?",a2:"Vesper Deluxe는 아늑한 일반 객실이며, Midnight Suite는 더욱 넓은 프라이빗 공간과 스위트 전용 서비스를 제공합니다. 자세한 사항은 문의해 주세요.",q3:"스위트 투숙객 전용 시설이 있나요?",a3:"일부 서비스와 시설은 스위트 투숙객 전용이거나 사전 예약이 필요합니다. 방문 전 호텔에 문의해 주세요.",q4:"프라이빗 다이닝을 문의할 수 있나요?",a4:"네. 프라이빗 다이닝과 일부 VIP 경험은 문의 및 사전 예약을 통해 이용할 수 있습니다."
-}};
-const details={
-deluxe:{type:"ROOMS / GENERAL ROOM",title:"Vesper Deluxe",hero:"images/vesper-deluxe-room.jpg",gallery:["images/vesper-deluxe-room.jpg","images/deluxe-bedroom-detail-01.jpg","images/deluxe-bedroom-detail-02.jpg","images/deluxe-bedroom-detail-03.jpg","images/vesper-deluxe-guestroom-2026.jpg"],en:"An intimate retreat shaped by understated elegance. Vesper Deluxe brings together a restful atmosphere, considered details and the essential comforts of a private stay.",kr:"절제된 우아함을 바탕으로 완성한 아늑한 객실입니다. 편안한 분위기와 세심한 디테일, 프라이빗한 투숙에 필요한 요소를 균형 있게 담았습니다.",meta:[["ROOM TYPE","GENERAL ROOM"],["EXPERIENCE","PRIVATE STAY"],["RESERVATION","BY INQUIRY"]]},
-suite:{type:"ROOMS / PRIVATE SUITE",title:"Midnight Suite",hero:"images/midnight-suite-room.jpg",gallery:["images/suite-bedroom-detail-01.jpg","images/suite-bedroom-detail-02.jpg","images/suite-bedroom-detail-03.jpg","images/suite-private-pool.jpg","images/suite-private-bathroom.jpg","images/suite-private-office.jpg"],en:"A secluded residence for a more expansive stay. The Midnight Suite brings together generous living space and private facilities, creating a world entirely your own.",kr:"보다 여유로운 투숙을 위한 프라이빗 레지던스입니다. 넉넉한 생활 공간과 전용 시설이 어우러져 온전히 자신만의 시간을 보낼 수 있는 세계를 완성합니다.",meta:[["ROOM TYPE","PRIVATE SUITE"],["EXPERIENCE","EXCLUSIVE"],["RESERVATION","BY INQUIRY"]]},
-restaurant:{type:"FACILITIES / DINING",title:"Vesper Restaurant",hero:"images/restaurant.jpg",gallery:["images/restaurant.jpg","images/private-dining.jpg"],en:"An intimate dining destination where atmosphere and thoughtful hospitality shape every evening. Contact the hotel for dining arrangements and availability.",kr:"분위기와 세심한 환대가 어우러지는 다이닝 공간입니다. 이용 가능 여부와 예약 방법은 호텔로 문의해 주세요.",meta:[["CATEGORY","DINING"],["ACCESS","GUESTS"],["ARRANGEMENT","PLEASE ENQUIRE"]]},
-lounge:{type:"FACILITIES / GATHER",title:"The Lounge",hero:"images/the-lounge.jpg",gallery:["images/the-lounge.jpg","images/lounge-office.jpg"],en:"A quiet place to gather, pause and enjoy the slower rhythm of the night. Discover the lounge as an extension of the VESPER experience.",kr:"밤의 느긋한 리듬을 즐기며 머물고 교류할 수 있는 라운지입니다. VESPER만의 여유로운 경험을 만나보세요.",meta:[["CATEGORY","LOUNGE"],["ACCESS","GUESTS"],["HOURS","PLEASE ENQUIRE"]]},
-indoorpool:{type:"FACILITIES / WELLNESS",title:"Indoor Pool",hero:"images/indoor-pool.jpg",gallery:["images/indoor-pool.jpg"],en:"A restorative indoor water space designed for quiet moments away from the outside world. Please enquire for operating hours and guest access.",kr:"외부의 일상에서 벗어나 고요한 휴식을 즐길 수 있는 실내 수영장입니다. 운영 시간과 이용 조건은 문의해 주세요.",meta:[["CATEGORY","WELLNESS"],["ACCESS","GUESTS"],["HOURS","PLEASE ENQUIRE"]]},
-publicspa:{type:"FACILITIES / RESTORE",title:"Public Spa",hero:"images/public-spa.jpg",gallery:["images/public-spa.jpg","images/spa-2.jpg"],en:"A restorative spa experience created to ease the pace of the night. Contact VESPER for current services and booking arrangements.",kr:"밤의 속도를 늦추고 편안한 휴식을 돕는 스파 공간입니다. 이용 가능한 프로그램과 예약 방법은 문의해 주세요.",meta:[["CATEGORY","SPA"],["ACCESS","BY ARRANGEMENT"],["BOOKING","PLEASE ENQUIRE"]]},
-outdoorpool:{type:"FACILITIES / AFTER HOURS",title:"Outdoor Pool",hero:"images/outdoor-pool.jpg",gallery:["images/outdoor-pool.jpg","images/outdoor-pool2.jpg"],en:"An open-air pool experience for selected hours after dark. Access may be subject to season, guest type and advance arrangements.",kr:"밤의 특정 시간에 즐기는 야외 수영장입니다. 계절과 투숙 유형, 사전 예약 여부에 따라 이용 조건이 달라질 수 있습니다.",meta:[["CATEGORY","OUTDOOR POOL"],["ACCESS","SELECT GUESTS"],["HOURS","SEASONAL"]]},
-dining:{type:"EXPERIENCE / PRIVATE DINING",title:"Private Dining",hero:"images/private-dining.jpg",gallery:["images/private-dining.jpg","images/vip-private-restaurant.jpg"],en:"A more personal dining experience in a secluded setting. Private dining is available by advance enquiry and arrangement.",kr:"한층 프라이빗한 공간에서 즐기는 맞춤형 다이닝 경험입니다. 사전 문의 및 예약을 통해 이용할 수 있습니다.",meta:[["CATEGORY","PRIVATE DINING"],["ACCESS","BY RESERVATION"],["ARRANGEMENT","ADVANCE ENQUIRY"]]}
- ,suitespa:{type:"SUITE EXPERIENCE / WELLNESS",title:"Suite-exclusive Spa",hero:"images/suite-exclusive-spa.jpg",gallery:["images/suite-exclusive-spa.jpg","images/spa-2.jpg"],en:"A spa experience listed among the suite-exclusive services at VESPER. Please contact the hotel to confirm current availability and any advance arrangements.",kr:"VESPER의 스위트룸 전용 서비스로 안내된 스파 경험입니다. 현재 이용 가능 여부와 사전 예약 등 세부 조건은 호텔에 문의해 주세요.",meta:[["CATEGORY","SUITE-EXCLUSIVE SPA"],["ACCESS","SUITE GUESTS"],["ARRANGEMENT","PLEASE ENQUIRE"]]},
- viprestaurant:{type:"SUITE EXPERIENCE / DINING",title:"VIP Restaurant",hero:"images/vip-private-restaurant.jpg",gallery:["images/vip-private-restaurant.jpg"],en:"A VIP dining experience presented as part of VESPER's premium guest offering. The existing website does not specify detailed access or booking conditions; please enquire with the hotel.",kr:"VESPER의 프리미엄 고객 경험으로 소개된 VIP 다이닝 공간입니다. 기존 홈페이지에 상세 이용 및 예약 조건이 명시되어 있지 않으므로 호텔에 문의해 주세요.",meta:[["CATEGORY","VIP DINING"],["ACCESS","PLEASE ENQUIRE"],["ARRANGEMENT","PLEASE ENQUIRE"]]}
-};
-function openDetail(key){const d=details[key];if(!d)return;const lang=document.documentElement.lang;const desc=lang==='ko'?d.kr:d.en;const gallery=d.gallery.map(x=>`<img src="${x}" alt="${d.title}" loading="lazy">`).join('');const meta=d.meta.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');document.getElementById('detailContent').innerHTML=`<div class="detail-hero"><img src="${d.hero}" alt="${d.title}"><div class="detail-title"><div class="eyebrow">${d.type}</div><h1>${d.title}</h1></div></div><div class="detail-body"><div class="detail-intro"><div><div class="eyebrow">VESPER HOTEL & RESORT</div><h2 class="serif" style="font-size:clamp(35px,5vw,62px);font-weight:400;margin:15px 0">${d.title}</h2></div><p>${desc}</p></div><div class="detail-gallery">${gallery}</div><div class="detail-meta">${meta}</div><div class="detail-actions"><a class="cta" href="https://www.instagram.com/vgomad/" target="_blank" rel="noopener"><span>${lang==='ko'?'예약 및 문의하기':'RESERVATION & ENQUIRY'}</span><span>↗</span></a></div></div>`;const el=document.getElementById('detail');el.classList.add('active');el.setAttribute('aria-hidden','false');document.body.classList.add('lock');el.scrollTop=0;applyScriptFonts(el);el.querySelectorAll('.detail-gallery img').forEach(img=>img.addEventListener('click',()=>showLightbox(img.src)));history.replaceState(null,'','#detail-'+key)}
-function closeDetail(){const el=document.getElementById('detail');el.classList.remove('active');el.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(location.hash.startsWith('#detail-'))history.replaceState(null,'',location.pathname+location.search)}
-function showLightbox(src){const l=document.getElementById('lightbox');l.querySelector('img').src=src;l.classList.add('active')}
-document.getElementById('detailClose').addEventListener('click',closeDetail);
-document.getElementById('lightboxClose').addEventListener('click',()=>document.getElementById('lightbox').classList.remove('active'));
-document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('active')});
-document.querySelectorAll('[data-detail]').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.detail)));
-document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{const item=b.parentElement;item.classList.toggle('open');b.querySelector('b').textContent=item.classList.contains('open')?'−':'+'}));
-const translations=copy;
-function applyScriptFonts(root=document.body){
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(node=>{
-    const parent=node.parentElement;
-    if(!node.nodeValue.trim() || !parent || parent.closest('script,style,[data-script-font]')) return;
-    const parts=node.nodeValue.split(/([\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]+)/g).filter(Boolean);
-    const frag=document.createDocumentFragment();
-    parts.forEach(part=>{const span=document.createElement('span');const korean=/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/.test(part);span.lang=korean?'ko':'en';span.className=korean?'font-ko':'font-en';span.dataset.scriptFont='true';span.textContent=part;frag.appendChild(span)});
-    node.parentNode.replaceChild(frag,node);
-  });
-}
-function setLanguage(lang){const dict=translations[lang];document.documentElement.lang=lang==='kr'?'ko':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[k])el.innerHTML=dict[k]});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));localStorage.setItem('vesper-language',lang);applyScriptFonts(document.body)}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
-setLanguage('kr');
-const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>30));
-const nav=document.getElementById('nav');document.getElementById('menuToggle').addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-if(location.hash.startsWith('#detail-')){const key=location.hash.replace('#detail-','');openDetail(key)}
-</script>
+<noscript><style>.preloader,.curtain{display:none}</style></noscript>
+<script src="js/content.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
