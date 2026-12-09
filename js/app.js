@@ -15,6 +15,77 @@
   var DUP = { 'vesper-deluxe-room-01': 'vesper-deluxe-cover', 'midnight-suite-01': 'midnight-suite-cover' }; // byte-identical to cover images
   var img = function (n) { return 'images/web/' + n + '.webp'; };
 
+  /* Exhibition mode: inactivity -> waiting -> wake on mouse movement.
+     Keep this controller independent from SPA detail routing and boot timing. */
+  var IDLE_TIMEOUT_MS = 30000;
+  var idleTimer = null;
+  var idleReady = false;
+  var idleWakeInProgress = false;
+
+  function clearIdleTimer() {
+    if (idleTimer !== null) {
+      window.clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+  }
+
+  function startIdleTimer() {
+    clearIdleTimer();
+    if (idleReady || idleWakeInProgress || document.visibilityState === 'hidden') return;
+    idleTimer = window.setTimeout(function () {
+      idleTimer = null;
+      idleReady = true;
+    }, IDLE_TIMEOUT_MS);
+  }
+
+  function registerActivity() {
+    // Once waiting, non-mouse activity must not dismiss the exhibition standby state.
+    if (idleReady || idleWakeInProgress) return;
+    startIdleTimer();
+  }
+
+  function wakeExhibition() {
+    if (!idleReady || idleWakeInProgress) return;
+    idleWakeInProgress = true;
+    clearIdleTimer();
+
+    // The boot routine skips the intro when this session flag exists.
+    // Remove only that flag; language preference and all site content remain intact.
+    try { window.sessionStorage.removeItem('vesper-seen'); } catch (e) {}
+
+    // Full reload deliberately re-runs the original intro, SPA setup and animations.
+    // pathname + search excludes the detail hash and preserves any legitimate query.
+    window.location.replace(window.location.pathname + window.location.search);
+  }
+
+  function handleMouseMovement() {
+    if (idleReady) wakeExhibition();
+    else registerActivity();
+  }
+
+  // Capture phase keeps activity detection reliable even when nested UI handlers
+  // stop propagation. Mouse movement is the sole wake gesture after standby.
+  window.addEventListener('mousemove', handleMouseMovement, { passive: true, capture: true });
+  window.addEventListener('pointermove', function (event) {
+    if (event.pointerType === 'mouse') handleMouseMovement();
+  }, { passive: true, capture: true });
+
+  ['pointerdown', 'keydown', 'scroll', 'wheel', 'click'].forEach(function (eventName) {
+    window.addEventListener(eventName, registerActivity, { passive: true, capture: true });
+  });
+  // Touch activity resets the timer on touch devices without treating touch
+  // contact/movement as a mouse-based wake gesture.
+  ['touchstart', 'touchend'].forEach(function (eventName) {
+    window.addEventListener(eventName, registerActivity, { passive: true, capture: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') clearIdleTimer();
+    else if (!idleReady) startIdleTimer();
+  });
+
+  startIdleTimer();
+
   var lang = 'kr';
   try { lang = localStorage.getItem('vesper-lang') || 'kr'; } catch (e) {}
   if (!copy[lang]) lang = 'kr';
